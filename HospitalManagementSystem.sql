@@ -1,5 +1,23 @@
--- HOSPITAL MANAGEMENT SYSTEM
--- Michael, Noah, Juan, Wenbo
+/*
+=================================================
+COMP 214 - Advanced Database Concepts
+
+Project: Hospital Management System
+
+Group Members:
+- Michael Borrromeo
+- Noah Marie Giberson
+- Juan Andres
+- Wenbo Lin
+
+File Name:
+HospitalManagementSystem.sql
+
+Description:
+Hospital Management System database script.
+
+=================================================
+*/
 
 -- CLEANUP (drop in reverse dependency order)
 BEGIN
