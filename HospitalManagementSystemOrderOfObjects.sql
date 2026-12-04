@@ -5,13 +5,13 @@ COMP 214 - Advanced Database Concepts
 Project: Hospital Management System
 
 Group Members:
-- Michael Borrromeo
+- Michael Borromeo
 - Noah Marie Giberson
 - Juan Andres
 - Wenbo Lin
 
 File Name:
-HospitalManagementSystem.sql
+HospitalManagementSystemOrderOfObjects.sql
 
 Description:
 Hospital Management System database script.
@@ -484,6 +484,7 @@ VALUES (seq_ha_audit_id.NEXTVAL, 9, 'UPDATE', 1, 2, SYSTIMESTAMP, USER);
 INSERT INTO HOSPITAL_ASSIGNMENT_APPOINTMENT_AUDIT
 VALUES (seq_ha_audit_id.NEXTVAL, 10, 'UPDATE', 2, 1, SYSTIMESTAMP, USER);
 
+COMMIT;
 
 SET SERVEROUTPUT ON;
 
@@ -709,7 +710,7 @@ SELECT p.Patient_ID,
        hospital_assignment_pkg.fn_ha_patient_total_billing(p.Patient_ID) AS Total_Active_Billing
   FROM HOSPITAL_ASSIGNMENT_PATIENTS p;
 
--- 4.4 Triggers: MICHAEL、
+-- 4.4 Triggers: MICHAEL
 -- AUDIT/LOGGING TRIGGER
 CREATE OR REPLACE TRIGGER trg_ha_appointment_audit AFTER INSERT OR UPDATE OR DELETE ON HOSPITAL_ASSIGNMENT_APPOINTMENTS FOR EACH ROW BEGIN IF INSERTING THEN INSERT INTO HOSPITAL_ASSIGNMENT_APPOINTMENT_AUDIT (Audit_ID, Appointment_ID, Action_Type, Old_Status, New_Status, Change_Date, Changed_By) VALUES (seq_ha_audit_id.NEXTVAL, :NEW.Appointment_ID, 'INSERT', NULL, :NEW.Status_ID, SYSTIMESTAMP, USER); ELSIF UPDATING THEN INSERT INTO HOSPITAL_ASSIGNMENT_APPOINTMENT_AUDIT (Audit_ID, Appointment_ID, Action_Type, Old_Status, New_Status, Change_Date, Changed_By) VALUES (seq_ha_audit_id.NEXTVAL, :NEW.Appointment_ID, 'UPDATE', :OLD.Status_ID, :NEW.Status_ID, SYSTIMESTAMP, USER); ELSIF DELETING THEN INSERT INTO HOSPITAL_ASSIGNMENT_APPOINTMENT_AUDIT (Audit_ID, Appointment_ID, Action_Type, Old_Status, New_Status, Change_Date, Changed_By) VALUES (seq_ha_audit_id.NEXTVAL, :OLD.Appointment_ID, 'DELETE', :OLD.Status_ID, NULL, SYSTIMESTAMP, USER); END IF; END;
 /
